@@ -2039,11 +2039,22 @@ if __name__ == "__main__":
 
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
-  document.querySelectorAll("pre > code.language-mermaid, .language-mermaid pre > code").forEach((code) => {
-    const div = document.createElement("div");
-    div.className = "mermaid";
-    div.textContent = code.textContent;
-    (code.closest("div.highlighter-rouge") || code.parentElement).replaceWith(div);
-  });
-  mermaid.run();
+  // Wait for the webfont before measuring diagram text: rendering on a cold
+  // first load (fallback font) used to mis-size the diagram in Chrome until
+  // a refresh. The timeout keeps this from ever blocking the page.
+  const renderDiagrams = () => {
+    try {
+      mermaid.initialize({ startOnLoad: false });
+      document.querySelectorAll("pre > code.language-mermaid, .language-mermaid pre > code").forEach((code) => {
+        const div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = code.textContent;
+        (code.closest("div.highlighter-rouge") || code.parentElement).replaceWith(div);
+      });
+      mermaid.run();
+    } catch (e) { /* leave the raw diagram source visible */ }
+  };
+  const fontsReady = (document.fonts && document.fonts.ready) || Promise.resolve();
+  const timeout = new Promise((resolve) => setTimeout(resolve, 2000));
+  Promise.race([fontsReady, timeout]).then(renderDiagrams);
 </script>

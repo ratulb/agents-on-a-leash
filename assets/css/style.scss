@@ -1,0 +1,104 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* --- Book readability overrides -------------------------------------------
+   Cayman is built for short project pages. For a long book page, the stock
+   rules break in Chrome first: tables are display:block with
+   word-break:keep-all (huge min-content, squeezed/overflowing columns),
+   code/Mermaid SVG can expand the page width, and the header banner wastes
+   a screenful. These overrides keep every wide element inside the column. */
+
+/* Never let a wide child (table, pre, SVG) expand the page itself. */
+html,
+body {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Slimmer banner: title + tagline only, no screenful of blank gradient. */
+.page-header {
+  padding: 2rem 1rem;
+}
+@media screen and (min-width: 64em) {
+  .page-header {
+    padding: 2.5rem 1rem;
+  }
+}
+
+/* Reading column: a little narrower than Cayman's 64rem, far less side
+   padding (was 6rem), so tables and code get the room instead of margins. */
+@media screen and (min-width: 64em) {
+  .main-content {
+    max-width: 58rem;
+    padding: 2rem;
+  }
+}
+@media screen and (min-width: 42em) and (max-width: 64em) {
+  .main-content {
+    padding: 2rem 1.5rem;
+  }
+}
+@media screen and (max-width: 42em) {
+  .main-content {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* Tables: real tables again (not display:block), wrapping allowed.
+   Long tokens in cells still break instead of blowing out the page. */
+.main-content table {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.main-content th,
+.main-content td {
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.main-content td code,
+.main-content td a,
+.main-content th code {
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks and inline code can scroll/wrap inside the column. */
+.main-content pre,
+.main-content .highlight pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.main-content p code,
+.main-content li code,
+.main-content blockquote code {
+  overflow-wrap: anywhere;
+}
+
+/* Mermaid diagram: centred, never wider than the column. The !important
+   counters the inline max-width Mermaid sets on the generated SVG. */
+.main-content img {
+  max-width: 100%;
+  height: auto;
+}
+.mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+}
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+  display: inline-block;
+  vertical-align: top;
+}
