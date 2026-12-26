@@ -1,0 +1,4 @@
+title: "Agents on a Leash"
+description: "A practical book on designing agentic systems: what to build, what to forbid, and how to prove it works."
+theme: jekyll-theme-cayman
+markdown: kramdown

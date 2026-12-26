@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+runs.db
+eval-results/
+eval-results-v2/
+
+# local notes (not published)
+WORKLOG.md
