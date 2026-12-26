@@ -72,6 +72,17 @@ body {
 .main-content th code {
   overflow-wrap: anywhere;
 }
+/* Narrow screens: force columns to fit the screen (auto layout's
+   min-content is wider than a phone, which clipped whole columns). */
+@media screen and (max-width: 64em) {
+  .main-content table {
+    table-layout: fixed;
+  }
+  .main-content th,
+  .main-content td {
+    overflow-wrap: anywhere;
+  }
+}
 
 /* Code blocks and inline code can scroll/wrap inside the column. */
 .main-content pre,
@@ -85,8 +96,11 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Mermaid diagram: centred, never wider than the column. The !important
-   counters the inline max-width Mermaid sets on the generated SVG. */
+/* Mermaid diagram: centred via auto margins, scrolls inside its own box
+   if it is ever mis-measured. Do NOT override Mermaid's inline max-width
+   with !important: the SVG is width:100%, so that would stretch it to the
+   full column (2x) instead of keeping its intrinsic size. Mermaid already
+   caps the SVG to the container at render time. */
 .main-content img {
   max-width: 100%;
   height: auto;
@@ -94,11 +108,8 @@ body {
 .mermaid {
   max-width: 100%;
   overflow-x: auto;
-  text-align: center;
 }
 .mermaid svg {
-  max-width: 100% !important;
-  height: auto !important;
-  display: inline-block;
-  vertical-align: top;
+  display: block;
+  margin: 0 auto;
 }
