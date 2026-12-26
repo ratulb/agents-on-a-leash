@@ -3,8 +3,6 @@ title: "Agents on a Leash"
 description: "A practical book on designing agentic systems: what to build, what to forbid, and how to prove it works."
 ---
 
-# Agents on a Leash
-
 ### Designing agentic systems that can act, and cannot do whatever they like
 
 *By ratulb · [Tech Cottage](https://ratulb.github.io/techcottage)*
