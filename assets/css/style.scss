@@ -22,9 +22,24 @@ body {
   }
 }
 
-/* Slimmer banner: title + tagline only, no screenful of blank gradient. */
+/* Whole-page background: Cayman's banner gradient extended to the page.
+   Fixed attachment keeps the same blue->green wash at every scroll
+   position; the banner itself goes transparent so no seam shows. */
+html {
+  background-color: #159957;
+}
+body {
+  background-color: #159957;
+  background-image: linear-gradient(120deg, #155799, #159957);
+  background-attachment: fixed;
+}
+
+/* Slimmer banner: title + tagline only, no screenful of blank gradient.
+   Transparent background: the page gradient shows through. */
 .page-header {
   padding: 2rem 1rem;
+  background-color: transparent;
+  background-image: none;
 }
 @media screen and (min-width: 64em) {
   .page-header {
@@ -87,7 +102,7 @@ body {
 }
 @media screen and (max-width: 42em) {
   .main-content table {
-    font-size: 0.85em;
+    font-size: 0.8em;
   }
   /* Higher specificity than Cayman's ".main-content table th" padding. */
   .main-content table th,
