@@ -78,9 +78,20 @@ body {
   .main-content table {
     table-layout: fixed;
   }
+  /* break-word, not anywhere: ordinary words keep whole, only tokens
+     longer than the column itself wrap mid-token. */
   .main-content th,
   .main-content td {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+}
+@media screen and (max-width: 42em) {
+  .main-content table {
+    font-size: 0.85em;
+  }
+  .main-content th,
+  .main-content td {
+    padding: 0.4rem 0.45rem;
   }
 }
 
