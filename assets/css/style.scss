@@ -55,10 +55,15 @@ body {
 .main-content blockquote {
   color: #fff;
 }
-.main-content a {
-  color: #fff;
+/* Links: amber #fbbf24, same as techcottage (post-content links). */
+.main-content a,
+.main-content a:visited {
+  color: #fbbf24;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+.main-content a:hover {
+  color: #fff;
 }
 .site-footer,
 .site-footer-credits {
