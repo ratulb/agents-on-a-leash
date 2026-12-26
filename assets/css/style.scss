@@ -89,9 +89,10 @@ body {
   .main-content table {
     font-size: 0.85em;
   }
-  .main-content th,
-  .main-content td {
-    padding: 0.4rem 0.45rem;
+  /* Higher specificity than Cayman's ".main-content table th" padding. */
+  .main-content table th,
+  .main-content table td {
+    padding: 0.4rem 0.4rem;
   }
 }
 
