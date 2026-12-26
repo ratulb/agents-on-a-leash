@@ -34,6 +34,37 @@ body {
   background-attachment: fixed;
 }
 
+/* Text colour: match the banner tagline ("A practical book on designing
+   agentic systems..."), which is white (#fff at 70% opacity in the banner).
+   Body text, headings, blockquotes and links go white on the green wash.
+   Code keeps its dark text on light chips, so it stays readable. */
+body {
+  color: #fff;
+}
+.main-content {
+  color: #fff;
+}
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content h4,
+.main-content h5,
+.main-content h6 {
+  color: #fff;
+}
+.main-content blockquote {
+  color: #fff;
+}
+.main-content a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.site-footer,
+.site-footer-credits {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 /* Slimmer banner: title + tagline only, no screenful of blank gradient.
    Transparent background: the page gradient shows through. */
 .page-header {
